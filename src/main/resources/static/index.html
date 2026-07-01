@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧳 TravelPack - Smart Packing Planner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .weather-summary {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .weather-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .weather-item .label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .weather-item .value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .category-section {
+            margin-bottom: 25px;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            padding: 10px 15px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            padding: 10px 0;
+        }
+
+        .item-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+
+        .item-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .item-card .name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .item-card .details {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .item-card .quantity {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .item-card.essential {
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .tips-section {
+            background: #fff8e1;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .tips-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-section li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0e6c9;
+        }
+
+        .tips-section li:last-child {
+            border-bottom: none;
+        }
+
+        .total-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .total-info div {
+            text-align: center;
+        }
+
+        .total-info .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .total-info .label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .error {
+            display: none;
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #c62828;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .share-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .share-btn:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+            .card {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>
+            <span>🧳</span> TravelPack
+        </h1>
+        <p class="subtitle">Smart Weather-Driven Luggage Packing Planner</p>
+
+        <form id="packingForm">
+            <div class="form-group">
+                <label for="city">📍 Destination City</label>
+                <input type="text" id="city" placeholder="e.g., Paris, Tokyo, New York" value="Paris" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="startDate">📅 Start Date</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="endDate">📅 End Date</label>
+                    <input type="date" id="endDate" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="activity">🏃 Activity Type</label>
+                <select id="activity">
+                    <option value="CITY_SIGHTSEEING">🏛️ City Sightseeing</option>
+                    <option value="BEACH">🏖️ Beach</option>
+                    <option value="HIKING">🥾 Hiking</option>
+                    <option value="BUSINESS">💼 Business</option>
+                    <option value="SKIING">⛷️ Skiing</option>
+                    <option value="CRUISE">🚢 Cruise</option>
+                    <option value="ROAD_TRIP">🚗 Road Trip</option>
+                    <option value="CAMPING">🏕️ Camping</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="travelers">👥 Number of Travelers</label>
+                <input type="number" id="travelers" min="1" max="10" value="1">
+            </div>
+
+            <button type="submit" class="btn" id="generateBtn">🚀 Generate Packing List</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: #666;">Generating your packing list...</p>
+        </div>
+
+        <div class="error" id="error"></div>
+    </div>
+
+    <div class="result" id="result">
+        <div class="card">
+            <h2>📋 Your Packing List</h2>
+            <p id="tripInfo" style="color: #666; margin-bottom: 20px;"></p>
+
+            <div id="weatherSummary"></div>
+
+            <div class="total-info" id="totalInfo">
+                <div>
+                    <div class="number" id="totalItems">0</div>
+                    <div class="label">Total Items</div>
+                </div>
+                <div>
+                    <div class="number" id="totalWeight">0 kg</div>
+                    <div class="label">Estimated Weight</div>
+                </div>
+                <div>
+                    <div class="number" id="tripDuration">0</div>
+                    <div class="label">Days</div>
+                </div>
+            </div>
+
+            <div id="categories"></div>
+
+            <div class="tips-section" id="tipsSection">
+                <h3>💡 Travel Tips</h3>
+                <ul id="tipsList"></ul>
+            </div>
+
+            <button class="share-btn" onclick="sharePackingList()">📤 Share Packing List</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default dates (today and 5 days from now)
+    document.addEventListener('DOMContentLoaded', function() {
+        const today = new Date();
+        const end = new Date(today);
+        end.setDate(today.getDate() + 5);
+
+        document.getElementById('startDate').value = today.toISOString().split('T')[0];
+        document.getElementById('endDate').value = end.toISOString().split('T')[0];
+    });
+
+    document.getElementById('packingForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const city = document.getElementById('city').value.trim();
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const activityType = document.getElementById('activity').value;
+        const numberOfTravelers = parseInt(document.getElementById('travelers').value);
+
+        if (!city || !startDate || !endDate) {
+            showError('Please fill in all fields.');
+            return;
+        }
+
+        if (new Date(endDate) < new Date(startDate)) {
+            showError('End date must be after start date.');
+            return;
+        }
+
+        // Show loading
+        document.getElementById('loading').classList.add('show');
+        document.getElementById('generateBtn').disabled = true;
+        document.getElementById('result').classList.remove('show');
+        document.getElementById('error').classList.remove('show');
+
+        try {
+            // ✅ FIX: Use relative URL or full URL with context path
+            const response = await fetch('v1/packing/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    city: city,
+                    startDate: startDate,
+                    endDate: endDate,
+                    activityType: activityType,
+                    numberOfTravelers: numberOfTravelers
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Failed to generate packing list');
+            }
+
+            if (data.success) {
+                displayResult(data.data);
+            } else {
+                showError(data.message || 'Failed to generate packing list');
+            }
+
+        } catch (error) {
+            showError(error.message || 'An error occurred. Please try again.');
+        } finally {
+            document.getElementById('loading').classList.remove('show');
+            document.getElementById('generateBtn').disabled = false;
+        }
+    });
+
+    function displayResult(data) {
+        document.getElementById('result').classList.add('show');
+
+        // Trip info
+        const duration = data.durationDays || 0;
+        document.getElementById('tripInfo').textContent =
+            `${data.city} • ${formatDate(data.startDate)} to ${formatDate(data.endDate)} • ${duration} days`;
+
+        // Totals
+        document.getElementById('totalItems').textContent = data.totalItems || 0;
+        document.getElementById('totalWeight').textContent = (data.estimatedWeightKg || 0) + ' kg';
+        document.getElementById('tripDuration').textContent = duration;
+
+        // Weather summary
+        if (data.weatherSummary) {
+            const w = data.weatherSummary;
+            document.getElementById('weatherSummary').innerHTML = `
+                <div class="weather-summary">
+                    <h3>🌤️ Weather Forecast</h3>
+                    <p><strong>${w.recommendation || ''}</strong></p>
+                    <p>${w.packingAdvice || ''}</p>
+                    <div class="weather-grid">
+                        <div class="weather-item">
+                            <div class="label">Condition</div>
+                            <div class="value">${w.predominantCondition || 'Unknown'}</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="label">Avg Temperature</div>
+                            <div class="value">${w.averageTemp || '--'}°C</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="label">High / Low</div>
+                            <div class="value">${Math.round(w.averageHighTemp || 0)}° / ${Math.round(w.averageLowTemp || 0)}°</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="label">Rainy Days</div>
+                            <div class="value">${w.rainyDays || 0}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Categories
+        const categoriesContainer = document.getElementById('categories');
+        categoriesContainer.innerHTML = '';
+
+        if (data.categories) {
+            const categoryNames = {
+                'CLOTHING': '👕 Clothing',
+                'FOOTWEAR': '👟 Footwear',
+                'GEAR': '🎒 Gear',
+                'TOILETRIES': '🧴 Toiletries',
+                'ELECTRONICS': '📱 Electronics',
+                'DOCUMENTS': '📄 Documents',
+                'MEDICAL': '💊 Medical',
+                'OTHER': '📦 Other'
+            };
+
+            let hasItems = false;
+            for (const [category, items] of Object.entries(data.categories)) {
+                if (items && items.length > 0) {
+                    hasItems = true;
+                    const section = document.createElement('div');
+                    section.className = 'category-section';
+                    section.innerHTML = `
+                        <div class="category-title">
+                            <span>${categoryNames[category] || category}</span>
+                            <span style="font-size:0.9rem; font-weight:400;">${items.length} items</span>
+                        </div>
+                        <div class="category-items">
+                            ${items.map(item => `
+                                <div class="item-card ${item.essential ? 'essential' : ''}">
+                                    <div class="name">${item.itemName}</div>
+                                    <div class="details">
+                                        ${item.notes || ''}
+                                    </div>
+                                    <span class="quantity">×${item.recommendedQuantity || 1}</span>
+                                    ${item.isEssential ? ' ⭐' : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    categoriesContainer.appendChild(section);
+                }
+            }
+
+            if (!hasItems) {
+                categoriesContainer.innerHTML = '<p style="color:#666;">No packing items found for this trip.</p>';
+            }
+        }
+
+        // Tips
+        const tipsList = document.getElementById('tipsList');
+        tipsList.innerHTML = '';
+        if (data.travelTips && data.travelTips.length > 0) {
+            data.travelTips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsList.appendChild(li);
+            });
+        } else {
+            tipsList.innerHTML = '<li>No tips available for this trip.</li>';
+        }
+
+        // Scroll to result
+        document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showError(message) {
+        const errorEl = document.getElementById('error');
+        errorEl.textContent = '❌ ' + message;
+        errorEl.classList.add('show');
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function sharePackingList() {
+        const tripInfo = document.getElementById('tripInfo').textContent;
+        const totalItems = document.getElementById('totalItems').textContent;
+        const totalWeight = document.getElementById('totalWeight').textContent;
+
+        const shareText = `🧳 My TravelPack Packing List\n\n📍 ${tripInfo}\n📦 ${totalItems} items\n⚖️ ${totalWeight}\n\nGenerated with TravelPack - Smart Packing Planner!`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: 'My Packing List',
+                text: shareText,
+            }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(shareText).then(() => {
+                alert('✅ Packing list copied to clipboard!');
+            }).catch(() => {
+                alert('📋 Copy this text:\n\n' + shareText);
+            });
+        }
+    }
+</script>
+</body>
+</html>
