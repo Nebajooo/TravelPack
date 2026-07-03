@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -20,7 +22,7 @@ public class ApiResponseDTO<T> {
                 .success(true)
                 .message("Success")
                 .data(data)
-                .timestamp(java.time.LocalDateTime.now().toString())
+                .timestamp(LocalDateTime.now().toString())
                 .build();
     }
 
@@ -28,7 +30,16 @@ public class ApiResponseDTO<T> {
         return ApiResponseDTO.<T>builder()
                 .success(false)
                 .message(message)
-                .timestamp(java.time.LocalDateTime.now().toString())
+                .timestamp(LocalDateTime.now().toString())
+                .build();
+    }
+
+    public static <T> ApiResponseDTO<T> error(String message, T data) {
+        return ApiResponseDTO.<T>builder()
+                .success(false)
+                .message(message)
+                .data(data)
+                .timestamp(LocalDateTime.now().toString())
                 .build();
     }
 }

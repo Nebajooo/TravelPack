@@ -13,13 +13,13 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #06b2c7 0%, #e19203 100%);
             min-height: 100vh;
             padding: 20px;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -115,8 +115,8 @@
             border: 4px solid #f3f3f3;
             border-top: 4px solid #667eea;
             border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            width: 50px;
+            height: 50px;
             animation: spin 1s linear infinite;
             margin: 0 auto;
         }
@@ -135,6 +135,7 @@
             display: block;
         }
 
+        /* Weather Summary */
         .weather-summary {
             background: #f8f9ff;
             border-radius: 15px;
@@ -170,28 +171,64 @@
             margin-top: 5px;
         }
 
+        /* Stats Bar */
+        .total-info {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .total-info div {
+            text-align: center;
+            padding: 5px 10px;
+        }
+
+        .total-info .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .total-info .label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Categories */
         .category-section {
             margin-bottom: 25px;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            overflow: hidden;
         }
 
         .category-title {
             font-size: 1.2rem;
             font-weight: 700;
             color: #333;
-            padding: 10px 15px;
-            background: #f0f0f0;
-            border-radius: 10px;
-            margin-bottom: 10px;
+            padding: 12px 20px;
+            background: #f5f5f5;
+            border-bottom: 2px solid #667eea;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
+        .category-count {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #888;
+        }
+
         .category-items {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 10px;
-            padding: 10px 0;
+            padding: 15px;
         }
 
         .item-card {
@@ -200,6 +237,9 @@
             border-radius: 10px;
             padding: 12px 15px;
             transition: border-color 0.3s, transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
         }
 
         .item-card:hover {
@@ -207,32 +247,47 @@
             transform: translateY(-2px);
         }
 
-        .item-card .name {
+        .item-card .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-card .item-name {
             font-weight: 600;
             color: #333;
+            font-size: 1rem;
         }
 
-        .item-card .details {
-            font-size: 0.85rem;
-            color: #888;
-            margin-top: 5px;
-        }
-
-        .item-card .quantity {
-            display: inline-block;
+        .item-card .item-quantity {
             background: #667eea;
             color: white;
-            padding: 2px 10px;
+            padding: 2px 12px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            margin-top: 5px;
+        }
+
+        .item-card .item-details {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .item-card .item-weight {
+            font-size: 0.8rem;
+            color: #999;
         }
 
         .item-card.essential {
             border-left: 4px solid #ff6b6b;
         }
 
+        .item-card.essential .item-name::after {
+            content: " ⭐";
+            color: #ff6b6b;
+        }
+
+        /* Tips */
         .tips-section {
             background: #fff8e1;
             border-radius: 15px;
@@ -248,36 +303,14 @@
         .tips-section li {
             padding: 8px 0;
             border-bottom: 1px solid #f0e6c9;
+            font-size: 0.95rem;
         }
 
         .tips-section li:last-child {
             border-bottom: none;
         }
 
-        .total-info {
-            display: flex;
-            justify-content: space-between;
-            padding: 15px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 15px;
-            color: white;
-            margin-bottom: 20px;
-        }
-
-        .total-info div {
-            text-align: center;
-        }
-
-        .total-info .number {
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-
-        .total-info .label {
-            font-size: 0.8rem;
-            opacity: 0.9;
-        }
-
+        /* Error */
         .error {
             display: none;
             background: #ffebee;
@@ -301,11 +334,18 @@
             cursor: pointer;
             font-size: 0.9rem;
             font-weight: 600;
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
         .share-btn:hover {
             opacity: 0.9;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+            font-size: 1.1rem;
         }
 
         @media (max-width: 600px) {
@@ -318,11 +358,19 @@
             h1 {
                 font-size: 1.8rem;
             }
+            .total-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .category-items {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
 <div class="container">
+    <!-- Input Form -->
     <div class="card">
         <h1>
             <span>🧳</span> TravelPack
@@ -355,8 +403,6 @@
                     <option value="BUSINESS">💼 Business</option>
                     <option value="SKIING">⛷️ Skiing</option>
                     <option value="CRUISE">🚢 Cruise</option>
-                    <option value="ROAD_TRIP">🚗 Road Trip</option>
-                    <option value="CAMPING">🏕️ Camping</option>
                 </select>
             </div>
 
@@ -376,13 +422,16 @@
         <div class="error" id="error"></div>
     </div>
 
+    <!-- Results -->
     <div class="result" id="result">
         <div class="card">
             <h2>📋 Your Packing List</h2>
             <p id="tripInfo" style="color: #666; margin-bottom: 20px;"></p>
 
+            <!-- Weather Summary -->
             <div id="weatherSummary"></div>
 
+            <!-- Stats -->
             <div class="total-info" id="totalInfo">
                 <div>
                     <div class="number" id="totalItems">0</div>
@@ -398,8 +447,11 @@
                 </div>
             </div>
 
+            <!-- Categories with Items -->
+            <h3 style="margin-bottom: 15px; color: #333;">📦 Packing Items</h3>
             <div id="categories"></div>
 
+            <!-- Tips -->
             <div class="tips-section" id="tipsSection">
                 <h3>💡 Travel Tips</h3>
                 <ul id="tipsList"></ul>
@@ -421,6 +473,7 @@
         document.getElementById('endDate').value = end.toISOString().split('T')[0];
     });
 
+    // Form submission
     document.getElementById('packingForm').addEventListener('submit', async function(e) {
         e.preventDefault();
 
@@ -428,7 +481,7 @@
         const startDate = document.getElementById('startDate').value;
         const endDate = document.getElementById('endDate').value;
         const activityType = document.getElementById('activity').value;
-        const numberOfTravelers = parseInt(document.getElementById('travelers').value);
+        const numberOfTravelers = parseInt(document.getElementById('travelers').value) || 1;
 
         if (!city || !startDate || !endDate) {
             showError('Please fill in all fields.');
@@ -447,8 +500,7 @@
         document.getElementById('error').classList.remove('show');
 
         try {
-            // ✅ FIX: Use relative URL or full URL with context path
-            const response = await fetch('v1/packing/generate', {
+            const response = await fetch('/api/v1/packing/generate', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -464,24 +516,22 @@
 
             const data = await response.json();
 
-            if (!response.ok) {
+            if (!response.ok || !data.success) {
                 throw new Error(data.message || 'Failed to generate packing list');
             }
 
-            if (data.success) {
-                displayResult(data.data);
-            } else {
-                showError(data.message || 'Failed to generate packing list');
-            }
+            displayResult(data.data);
 
         } catch (error) {
             showError(error.message || 'An error occurred. Please try again.');
+            console.error('Error:', error);
         } finally {
             document.getElementById('loading').classList.remove('show');
             document.getElementById('generateBtn').disabled = false;
         }
     });
 
+    // Display results
     function displayResult(data) {
         document.getElementById('result').classList.add('show');
 
@@ -499,33 +549,33 @@
         if (data.weatherSummary) {
             const w = data.weatherSummary;
             document.getElementById('weatherSummary').innerHTML = `
-                <div class="weather-summary">
-                    <h3>🌤️ Weather Forecast</h3>
-                    <p><strong>${w.recommendation || ''}</strong></p>
-                    <p>${w.packingAdvice || ''}</p>
-                    <div class="weather-grid">
-                        <div class="weather-item">
-                            <div class="label">Condition</div>
-                            <div class="value">${w.predominantCondition || 'Unknown'}</div>
-                        </div>
-                        <div class="weather-item">
-                            <div class="label">Avg Temperature</div>
-                            <div class="value">${w.averageTemp || '--'}°C</div>
-                        </div>
-                        <div class="weather-item">
-                            <div class="label">High / Low</div>
-                            <div class="value">${Math.round(w.averageHighTemp || 0)}° / ${Math.round(w.averageLowTemp || 0)}°</div>
-                        </div>
-                        <div class="weather-item">
-                            <div class="label">Rainy Days</div>
-                            <div class="value">${w.rainyDays || 0}</div>
+                    <div class="weather-summary">
+                        <h3>🌤️ Weather Forecast</h3>
+                        <p><strong>${w.recommendation || ''}</strong></p>
+                        <p style="margin: 5px 0 15px 0;">${w.packingAdvice || ''}</p>
+                        <div class="weather-grid">
+                            <div class="weather-item">
+                                <div class="label">Condition</div>
+                                <div class="value">${w.predominantCondition || 'Unknown'}</div>
+                            </div>
+                            <div class="weather-item">
+                                <div class="label">Avg Temperature</div>
+                                <div class="value">${w.averageTemp || '--'}°C</div>
+                            </div>
+                            <div class="weather-item">
+                                <div class="label">High / Low</div>
+                                <div class="value">${Math.round(w.averageHighTemp || 0)}° / ${Math.round(w.averageLowTemp || 0)}°</div>
+                            </div>
+                            <div class="weather-item">
+                                <div class="label">Rainy Days</div>
+                                <div class="value">${w.rainyDays || 0}</div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            `;
+                `;
         }
 
-        // Categories
+        // Categories with items
         const categoriesContainer = document.getElementById('categories');
         categoriesContainer.innerHTML = '';
 
@@ -542,36 +592,48 @@
             };
 
             let hasItems = false;
+
             for (const [category, items] of Object.entries(data.categories)) {
                 if (items && items.length > 0) {
                     hasItems = true;
                     const section = document.createElement('div');
                     section.className = 'category-section';
                     section.innerHTML = `
-                        <div class="category-title">
-                            <span>${categoryNames[category] || category}</span>
-                            <span style="font-size:0.9rem; font-weight:400;">${items.length} items</span>
-                        </div>
-                        <div class="category-items">
-                            ${items.map(item => `
-                                <div class="item-card ${item.essential ? 'essential' : ''}">
-                                    <div class="name">${item.itemName}</div>
-                                    <div class="details">
-                                        ${item.notes || ''}
+                            <div class="category-title">
+                                <span>${categoryNames[category] || category}</span>
+                                <span class="category-count">${items.length} items</span>
+                            </div>
+                            <div class="category-items">
+                                ${items.map(item => `
+                                    <div class="item-card ${item.isEssential ? 'essential' : ''}">
+                                        <div class="item-header">
+                                            <span class="item-name">${item.itemName}</span>
+                                            <span class="item-quantity">×${item.recommendedQuantity || 1}</span>
+                                        </div>
+                                        <div class="item-details">${item.notes || 'No additional notes'}</div>
+                                        <div class="item-weight">⚖️ ${item.estimatedWeightKg || 0.2} kg each</div>
                                     </div>
-                                    <span class="quantity">×${item.recommendedQuantity || 1}</span>
-                                    ${item.isEssential ? ' ⭐' : ''}
-                                </div>
-                            `).join('')}
-                        </div>
-                    `;
+                                `).join('')}
+                            </div>
+                        `;
                     categoriesContainer.appendChild(section);
                 }
             }
 
             if (!hasItems) {
-                categoriesContainer.innerHTML = '<p style="color:#666;">No packing items found for this trip.</p>';
+                categoriesContainer.innerHTML = `
+                        <div class="empty-state">
+                            <p>🎒 No packing items found for this trip.</p>
+                            <p style="font-size: 0.9rem; margin-top: 5px;">Try selecting a different activity or destination.</p>
+                        </div>
+                    `;
             }
+        } else {
+            categoriesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <p>🎒 No categories found. Please try again.</p>
+                    </div>
+                `;
         }
 
         // Tips
@@ -587,28 +649,45 @@
             tipsList.innerHTML = '<li>No tips available for this trip.</li>';
         }
 
-        // Scroll to result
+        // Scroll to results
         document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    // Show error
     function showError(message) {
         const errorEl = document.getElementById('error');
         errorEl.textContent = '❌ ' + message;
         errorEl.classList.add('show');
     }
 
+    // Format date
     function formatDate(dateStr) {
         if (!dateStr) return '';
         const d = new Date(dateStr);
         return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
+    // Share packing list
     function sharePackingList() {
         const tripInfo = document.getElementById('tripInfo').textContent;
         const totalItems = document.getElementById('totalItems').textContent;
         const totalWeight = document.getElementById('totalWeight').textContent;
 
-        const shareText = `🧳 My TravelPack Packing List\n\n📍 ${tripInfo}\n📦 ${totalItems} items\n⚖️ ${totalWeight}\n\nGenerated with TravelPack - Smart Packing Planner!`;
+        // Get all items from the page
+        let itemsText = '';
+        const categorySections = document.querySelectorAll('.category-section');
+        categorySections.forEach(section => {
+            const title = section.querySelector('.category-title span').textContent;
+            const itemCards = section.querySelectorAll('.item-card');
+            itemsText += `\n${title}:\n`;
+            itemCards.forEach(card => {
+                const name = card.querySelector('.item-name').textContent;
+                const qty = card.querySelector('.item-quantity').textContent;
+                itemsText += `  - ${name} ${qty}\n`;
+            });
+        });
+
+        const shareText = `🧳 My TravelPack Packing List\n\n📍 ${tripInfo}\n📦 ${totalItems} items\n⚖️ ${totalWeight}\n\n📋 Items:${itemsText}\n\nGenerated with TravelPack - Smart Packing Planner!`;
 
         if (navigator.share) {
             navigator.share({
@@ -619,7 +698,14 @@
             navigator.clipboard.writeText(shareText).then(() => {
                 alert('✅ Packing list copied to clipboard!');
             }).catch(() => {
-                alert('📋 Copy this text:\n\n' + shareText);
+                // Fallback
+                const textarea = document.createElement('textarea');
+                textarea.value = shareText;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('✅ Packing list copied to clipboard!');
             });
         }
     }

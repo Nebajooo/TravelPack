@@ -25,6 +25,32 @@ spring:
         format_sql: true
     defer-datasource-initialization: true
 
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=100, expireAfterWrite=3600s
+
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java
+    livereload:
+      enabled: true
+
+  # Email Configuration
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your-email@gmail.com
+    password: your-app-password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
 server:
   port: 8080
   servlet:
@@ -35,12 +61,3 @@ logging:
     com.travelpack: DEBUG
     org.springframework.web: INFO
     org.hibernate: WARN
-
-# Open-Meteo API Configuration
-weather:
-  api:
-    open-meteo:
-      base-url: https://api.open-meteo.com/v1
-      timeout: 5000
-      max-attempts: 3
-      backoff-delay: 1000
